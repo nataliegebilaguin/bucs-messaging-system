@@ -1,0 +1,149 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body{
+	font-family: 'Montserrat', sans-serif;
+	background-image: url("../assets/bucs-bg.jpg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	color: #023561;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.container{
+	width: 780px;
+	max-height: 100vh;
+	display: flex;
+	background: white;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+	animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(50px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.left-panel{
+	width: 40%;
+	background: #2157ad;
+	color: white;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 40px 25px;
+	text-align: center;
+	background: linear-gradient(135deg, #2157ad, #5696fc);
+}
+
+.left-panel h1{
+	font-size: 40px;
+	margin-bottom: 5px;
+}
+
+.left-panel p{
+	font-size: 16px;
+	line-height: 1.6;
+	width: auto;
+	text-align: center;
+	padding: 0 10px;
+}
+
+.side-logo{
+	width: 100px;
+	margin-bottom: 20px;
+}
+
+.right-panel{
+	width: 60%;
+	padding: 30px;
+	background: white;
+}
+
+h2 {
+	text-align: left;
+	margin-bottom: 20px;
+	font-weight: 900;
+}
+
+label {
+	display: block;
+	font-size: 15px;
+	font-weight: bold;
+}
+
+.input-group{
+	margin-top: 20px;
+}
+
+.input-group input{
+	border: 1px solid #3467eb;
+	border-radius: 10px;
+	margin-top: 10px;
+	width: 100%;
+	padding: 10px 20px;
+}
+
+.password-container {
+	position: relative;
+}
+
+.password-container input {
+	padding-right: 40px;
+}
+
+#showPassword {
+	position: absolute;
+	right: 10px;
+	top: 28px;
+	transform: translateY(-50%);
+	font-size: 20px;
+	cursor: pointer;
+}
+
+p {
+	width: 100%;
+	margin-top: 10px;
+	text-align: center;
+}
+
+button {
+	margin-top: 20px;
+	border: none;
+	border-radius: 10px;
+	background-color: #5696fc;
+	width: 100%;
+	padding: 10px;
+	color: white;
+	text-align: center;
+	cursor: pointer;
+	transition: 0.5s;
+}
+
+button:hover{
+	background-color: #2157ad;
+}
+
+#message{
+	text-align: center;
+	font-weight: bold;
+	margin-top: 20px;
+	font-size: 15px;
+}
