@@ -1,0 +1,565 @@
+/* ───────── RESET ───────── */
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ───────── ROOT COLORS ───────── */
+:root{
+
+    --navy:#0b1f4d;
+    --blue:#2157ad;
+    --blue2:#5696fc;
+    --blue3:#8ab6ff;
+
+    --light:#eef5ff;
+    --white:#ffffff;
+
+    --text:#023561;
+    --muted:#5f7ea8;
+
+    --border:#d7e5ff;
+
+    --bg:#f4f8ff;
+
+    --success:#27ae60;
+    --error:#e74c3c;
+    --warn:#f39c12;
+
+    --radius:16px;
+
+    --shadow:0 4px 20px rgba(33,87,173,.12);
+    --shadow-lg:0 12px 36px rgba(33,87,173,.18);
+
+    --nav-h:62px;
+}
+
+/* ───────── BODY ───────── */
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* ───────── AUTH PAGE ───────── */
+
+.auth-body,
+body{
+    background-image:url("../pictures/bucs-bg.jpg");
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:center;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+    position:relative;
+}
+
+/* overlay */
+
+body::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(11,31,77,.45);
+    backdrop-filter:blur(2px);
+}
+
+/* ───────── CONTAINER ───────── */
+
+.container{
+    width:780px;
+    max-width:100%;
+    background:var(--white);
+    border-radius:24px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 18px 40px rgba(0,0,0,.25);
+    position:relative;
+    z-index:2;
+    animation:fadeUp .8s ease;
+}
+
+/* ───────── LEFT PANEL ───────── */
+
+.left-panel{
+    width:40%;
+    background:linear-gradient(
+        135deg,
+        var(--navy),
+        var(--blue),
+        var(--blue2)
+    );
+
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px 25px;
+}
+
+.side-logo{
+    width:100px;
+    margin-bottom:20px;
+}
+
+.left-panel h1{
+    font-size:42px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.left-panel p{
+    font-size:15px;
+    opacity:.95;
+}
+
+/* ───────── RIGHT PANEL ───────── */
+
+.right-panel{
+    width:60%;
+    background:#fff;
+    padding:40px 35px;
+}
+
+.right-panel h2{
+    font-size:30px;
+    color:var(--navy);
+    font-weight:800;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    margin-bottom:28px;
+}
+
+.right-panel h2 i{
+    color:var(--blue2);
+}
+
+/* ───────── FORM ───────── */
+
+form{
+    width:100%;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+
+    font-size:14px;
+    font-weight:700;
+
+    color:var(--text);
+}
+
+/* input wrapper */
+
+.password-container{
+    position:relative;
+}
+
+/* left icons */
+
+.password-container i.fa-lock,
+.password-container i.fa-user,
+.password-container i.fa-id-card,
+.password-container i.fa-at{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--blue);
+    font-size:14px;
+}
+
+/* inputs */
+
+/* ───────── INPUT ICONS ───────── */
+
+.input-icon-wrap{
+    position:relative;
+    width:100%;
+}
+
+.input-icon{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--blue);
+    font-size:14px;
+    z-index:2;
+    pointer-events:none;
+}
+
+/* input */
+.input-group input{
+    width:100%;
+    height:48px;
+    padding:0 45px 0 42px;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    background:var(--light);
+    outline:none;
+    font-size:14px;
+    color:var(--text);
+    transition:.25s;
+}
+
+/* focus */
+.input-group input:focus{
+    border-color:var(--blue2);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(86,150,252,.12);
+}
+
+/* password eye */
+#showPassword{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:18px;
+    color:var(--muted);
+    user-select:none;
+}/* eye button */
+
+#showPassword{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+
+    cursor:pointer;
+    font-size:18px;
+    color:var(--muted);
+
+    user-select:none;
+}
+
+/* ───────── BUTTON ───────── */
+
+button{
+    width:100%;
+
+    border:none;
+    border-radius:12px;
+
+    padding:14px;
+
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--blue2)
+    );
+
+    color:#fff;
+
+    font-size:15px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    margin-top:10px;
+
+    box-shadow:0 8px 20px rgba(86,150,252,.25);
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    background:linear-gradient(
+        135deg,
+        var(--navy),
+        var(--blue)
+    );
+}
+
+/* ───────── LINKS ───────── */
+
+a{
+    color:var(--blue);
+    text-decoration:none;
+    font-weight:600;
+}
+
+a:hover{
+    color:var(--navy);
+}
+
+/* ───────── MESSAGE ───────── */
+
+#message{
+    margin-bottom:18px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    font-size:14px;
+    font-weight:600;
+
+    text-align:center;
+
+    background:#eef5ff;
+    color:var(--navy);
+
+    border:1px solid #d9e8ff;
+}
+
+/* ───────── PARAGRAPH ───────── */
+
+p{
+    margin-top:18px;
+    text-align:center;
+    font-size:14px;
+}
+
+/* ───────── NAVBAR ───────── */
+
+.topnav{
+    height:var(--nav-h);
+
+    background:linear-gradient(
+        90deg,
+        var(--navy),
+        var(--blue)
+    );
+
+    display:flex;
+    align-items:center;
+
+    padding:0 24px;
+
+    position:sticky;
+    top:0;
+
+    z-index:100;
+
+    box-shadow:var(--shadow);
+}
+
+.nav-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff;
+    text-decoration:none;
+}
+
+.nav-brand-icon{
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:var(--blue2);
+
+    display:grid;
+    place-items:center;
+
+    color:#fff;
+}
+
+.nav-brand-name{
+    font-size:18px;
+    font-weight:700;
+}
+
+.nav-spacer{
+    flex:1;
+}
+
+.nav-links{
+    display:flex;
+    gap:8px;
+}
+
+.nav-link{
+    padding:8px 14px;
+
+    border-radius:10px;
+
+    color:rgba(255,255,255,.85);
+
+    text-decoration:none;
+
+    transition:.25s;
+
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    font-size:13px;
+}
+
+.nav-link:hover{
+    background:rgba(255,255,255,.12);
+    color:#fff;
+}
+
+.nav-link.active{
+    background:var(--blue2);
+    color:#fff;
+}
+
+/* ───────── PAGE WRAP ───────── */
+
+.page-wrap{
+    max-width:1100px;
+    margin:auto;
+    padding:28px 20px 40px;
+}
+
+.page-title{
+    font-size:28px;
+    color:var(--navy);
+
+    margin-bottom:24px;
+
+    font-weight:800;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* ───────── CARD ───────── */
+
+.card{
+    background:#fff;
+
+    border-radius:18px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+}
+
+.card-header{
+    padding:18px 22px;
+
+    border-bottom:1px solid var(--border);
+
+    font-weight:700;
+
+    color:var(--navy);
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.card-body{
+    padding:22px;
+}
+
+/* ───────── TABLE ───────── */
+
+.tbl-wrap{
+    overflow-x:auto;
+}
+
+.tbl{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.tbl thead{
+    background:var(--light);
+}
+
+.tbl th{
+    padding:14px;
+    text-align:left;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.tbl td{
+    padding:14px;
+    border-top:1px solid var(--border);
+}
+
+.tbl tbody tr:hover{
+    background:#f8fbff;
+}
+
+/* ───────── ANIMATION ───────── */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ───────── RESPONSIVE ───────── */
+
+@media(max-width:860px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .left-panel,
+    .right-panel{
+        width:100%;
+    }
+
+    .left-panel{
+        padding:30px 20px;
+    }
+}
+
+@media(max-width:600px){
+
+    .right-panel{
+        padding:28px 22px;
+    }
+
+    .left-panel h1{
+        font-size:34px;
+    }
+
+    .right-panel h2{
+        font-size:24px;
+    }
+}
